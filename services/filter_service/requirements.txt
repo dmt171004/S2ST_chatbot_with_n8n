@@ -1,0 +1,15 @@
+# --- Audio processing ---
+librosa==0.10.2
+soundfile==0.12.1
+numpy==1.26.0
+scipy==1.11.3
+noisereduce>=2.0.1
+webrtcvad==2.0.10
+typing-extensions==4.7.1
+
+# --- API (optional, if you plan to serve via FastAPI) ---
+fastapi==0.95.2
+uvicorn[standard]==0.22.0
+
+# --- Hugging Face dataset loader for testing ---
+datasets==2.20.0

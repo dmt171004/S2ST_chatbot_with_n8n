@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  asr_service:
+    build: ./asr_service
+    ports:
+      - "5001:5001"
+
+  nmt_service:
+    build: ./nmt_service
+    ports:
+      - "5002:5002"
+
+  tts_service:
+    build: ./tts_service
+    ports:
+      - "5003:5003"
+
+  toxic_service:   
+    build: ./toxic_service
+    ports:
+      - "5004:5004"
+
+  n8n:
+    image: n8nio/n8n
+    ports:
+      - "5678:5678"
+    volumes:
+      - ./n8n_workflow:/home/node/.n8n
+      - ./logs:/home/node/.n8n/logs
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=1234
+    depends_on:
+      - asr_service
+      - nmt_service
+      - tts_service
+      - toxic_service
